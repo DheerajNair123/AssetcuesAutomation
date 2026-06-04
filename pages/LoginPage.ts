@@ -1,5 +1,5 @@
 import { Page } from '@playwright/test';
-
+import { CommonPage } from './CommonPage';
 export class LoginPage {
 
   constructor(private page: Page) {}
@@ -7,7 +7,7 @@ export class LoginPage {
   async login(email: string, password: string) {
 
     await this.page.goto(
-      'https://qasuccess.tracknmanage.com/sign-in?redirectURL=%2F'
+       `${process.env.BASE_URL}/sign-in?redirectURL=%2F`
     );
 
     await this.page
@@ -24,6 +24,8 @@ export class LoginPage {
     exact: true
   })
   .click();
+    const commonPage = new CommonPage(this.page);
 
+    await commonPage.handleContinuePopup();
   }
 }

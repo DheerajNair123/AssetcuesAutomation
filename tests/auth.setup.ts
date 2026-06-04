@@ -1,10 +1,11 @@
 import { test as setup } from '@playwright/test';
 import dotenv from 'dotenv';
+import { CommonPage } from '../pages/CommonPage';
 
 dotenv.config();
 
 setup('authenticate', async ({ page }) => {
-
+const commonPage = new CommonPage(page);
   await page.goto(
     'https://qasuccess.tracknmanage.com/sign-in?redirectURL=%2F'
   );
@@ -23,17 +24,20 @@ setup('authenticate', async ({ page }) => {
       exact: true
     })
     .click();
- try {
-  await page
-    .getByRole('button', { name: 'Continue' })
-    .waitFor({ state: 'visible', timeout: 5000 });
 
-  await page
-    .getByRole('button', { name: 'Continue' })
-    .click();
-} catch {
-  console.log('No active session popup found');
-}
+    await commonPage.handleContinuePopup();
+
+    //  try {
+//   await page
+//     .getByRole('button', { name: 'Continue' })
+//     .waitFor({ state: 'visible', timeout: 5000 });
+
+//   await page
+//     .getByRole('button', { name: 'Continue' })
+//     .click();
+// } catch {
+//   console.log('No active session popup found');
+// }
 
   await page
     .getByText('Group Super Admin Profile')
