@@ -24,5 +24,6 @@ export class LoginPage {
     exact: true
   })
   .click();
+
   }
 }

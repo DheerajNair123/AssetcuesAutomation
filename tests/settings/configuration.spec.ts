@@ -13,13 +13,12 @@ test('TC_01 Verify Configuration Screen', async ({ page }) => {
     const settingsMenu = new SettingsMenuPage(page);
     const configurationPage = new ConfigurationPage(page);
 
-    console.log('APP_USERNAME:', process.env.APP_USERNAME);
-console.log('APP_PASSWORD:', process.env.APP_PASSWORD);
 
     await loginPage.login(
         process.env.APP_USERNAME!,
         process.env.APP_PASSWORD!
     );
+    
 
     await dashboardPage.selectProfile();
 
