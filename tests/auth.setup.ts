@@ -39,15 +39,35 @@ const commonPage = new CommonPage(page);
 //   console.log('No active session popup found');
 // }
 
-  await page
-    .getByText('Group Super Admin Profile')
-    .click();
+await page
+  .getByText('Group Super Admin Profile')
+  .click();
 
-  await page
-    .getByRole('button', { name: 'Submit' })
-    .click();
+await page
+  .getByRole('button', {
+      name: 'Submit'
+  })
+  .click();
+await page.waitForTimeout(5000);
 
-  await page.context().storageState({
+// console.log(
+//   'Settings Icon Count:',
+//   await page
+//     .locator('mat-icon[data-mat-icon-name="settings"]')
+//     .count()
+// );
+
+console.log(
+  'Current URL:',
+  page.url()
+);
+const storage = await page.evaluate(() => ({
+    localStorage: { ...localStorage },
+    sessionStorage: { ...sessionStorage }
+}));
+
+// console.log(JSON.stringify(storage, null, 2));
+await page.context().storageState({
     path: 'playwright/.auth/user.json'
-  });
+});
 });

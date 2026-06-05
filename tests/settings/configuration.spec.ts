@@ -1,28 +1,23 @@
 import { test } from '@playwright/test';
-import { defineConfig, devices } from '@playwright/test';
-import dotenv from 'dotenv';
-import { LoginPage } from '../../pages/LoginPage';
-import { DashboardPage } from '../../pages/DashboardPage';
 import { SettingsMenuPage } from '../../pages/SettingsMenuPage';
 import { ConfigurationPage } from '../../pages/ConfigurationPage';
+import { loginAndSelectProfile } from '../../utils/loginHelper';
+import dotenv from 'dotenv';
+
+dotenv.config();
 
 test('TC_01 Verify Configuration Screen', async ({ page }) => {
-    dotenv.config();
-    const loginPage = new LoginPage(page);
-    const dashboardPage = new DashboardPage(page);
+
+    // await loginAndSelectProfile(page);
+    await page.goto(process.env.BASE_URL!);
+
+    console.log('URL after goto:', page.url());
+
+    await page.waitForTimeout(5000);
     const settingsMenu = new SettingsMenuPage(page);
     const configurationPage = new ConfigurationPage(page);
 
-
-    await loginPage.login(
-        process.env.APP_USERNAME!,
-        process.env.APP_PASSWORD!
-    );
-    
-
-    await dashboardPage.selectProfile();
-
     await settingsMenu.openMenu('Configurations');
-
+  await page.waitForTimeout(5000);
     await configurationPage.verifyConfigurationScreenLoaded();
 });
