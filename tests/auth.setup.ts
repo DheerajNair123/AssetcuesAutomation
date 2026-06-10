@@ -6,9 +6,13 @@ dotenv.config();
 
 setup('authenticate', async ({ page }) => {
 const commonPage = new CommonPage(page);
+const start = Date.now();
   await page.goto(
     'https://qasuccess.tracknmanage.com/sign-in?redirectURL=%2F'
   );
+  console.log(
+  `Load time: ${Date.now() - start} ms`
+);
 
   await page
     .getByRole('textbox', { name: 'Enter Email' })

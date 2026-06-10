@@ -2,10 +2,10 @@ import { test } from '@playwright/test';
 import dotenv from 'dotenv';
 
 dotenv.config();
-import { PermissionGroup } from '../../../../pages/UserRoleManagement/PermissionGroup';
-import { SettingsMenuPage } from '../../../../pages/SettingsMenuPage';
-import { FieldSettingsPage } from '../../../../pages/Fields/FieldDrawerAssets';
-// test.setTimeout(120000);
+import { AssetsPermissionGroup } from '../../../../../pages/UserRoleManagement/PermissionGroup/LEAU/Assets';
+import { SettingsMenuPage } from '../../../../../pages/SettingsMenuPage';
+import { FieldSettingsPage } from '../../../../../pages/Fields/FieldDrawerAssets';
+test.setTimeout(120000);
 
 test('Create Assets Permission Group', async ({ page }) => {
     const settingsMenu =
@@ -15,7 +15,7 @@ test('Create Assets Permission Group', async ({ page }) => {
             process.env.BASE_URL!
         );
     
-        const permissionGroup = new PermissionGroup(page);
+        const permissionGroup = new AssetsPermissionGroup(page);
         await settingsMenu.openMenu(
             'User Role Management'
         );

@@ -4,7 +4,7 @@ import { DashboardPage } from '../../pages/DashboardPage';
 import dotenv from 'dotenv';
 
 dotenv.config();
-
+test.setTimeout(120000);
 test('Login Successfully', async ({ page }) => {
 
   const loginPage = new LoginPage(page);
