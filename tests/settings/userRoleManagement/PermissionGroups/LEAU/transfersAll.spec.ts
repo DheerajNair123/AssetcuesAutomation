@@ -2,11 +2,11 @@ import { test } from '@playwright/test';
 import dotenv from 'dotenv';
 
 dotenv.config();
-import { PermissionGroup } from '../../../../../pages/UserRoleManagement/PermissionGroup';
+import { TransfersPermissionGroup } from '../../../../../pages/UserRoleManagement/PermissionGroup/LEAU/Transfers';
 import { SettingsMenuPage } from '../../../../../pages/SettingsMenuPage';
 // test.setTimeout(120000);
 
-test('Create Assets Permission Group', async ({ page }) => {
+test('Create Transfers Permission Group', async ({ page }) => {
     const settingsMenu =
             new SettingsMenuPage(page);
 
@@ -14,13 +14,13 @@ test('Create Assets Permission Group', async ({ page }) => {
             process.env.BASE_URL!
         );
     
-        const permissionGroup = new PermissionGroup(page);
+        const permissionGroup = new TransfersPermissionGroup(page);
         await settingsMenu.openMenu(
             'User Role Management'
         );
 
     await permissionGroup.openPermissionGroups();
-    await permissionGroup.createAssetsPermissionGroup(
-        `Assets_${Date.now()}`
+    await permissionGroup.createTransfersPermissionGroup(
+        `Transfers_${Date.now()}`
     );
 });

@@ -39,7 +39,52 @@ export class PermissionGroupPage {
             })
             .click();
     }
+    async selectCompanyAdmin() {
+        await this.page
+            .getByRole('combobox', {
+                name: /Access Category/i
+            })
+            .click();
 
+        await this.page
+            .getByRole('option', {
+                name: 'Company Admin',
+                exact: true
+            })
+            .click();
+    }
+
+    async selectGroupAdmin() {
+        await this.page
+            .getByRole('combobox', {
+                name: /Access Category/i
+            })
+            .click();
+
+        await this.page
+            .getByRole('option', {
+                name: 'Group Admin',
+                exact: true
+            })
+            .click();
+    }
+
+    async selectGroupApplicationUser() {
+        await this.page
+            .getByRole('combobox', {
+                name: /Access Category/i
+            })
+            .click();
+
+        await this.page
+            .getByRole('option', {
+                name: 'Group Application User',
+                exact: true
+            })
+            .click();
+    }
+
+    
     async submitPermissionGroup() {
         await this.page
             .getByRole('button', { name: 'Submit' })

@@ -1,7 +1,7 @@
 import { expect } from '@playwright/test';
 import { PermissionGroupPage } from '../../PermissionGroup';
 
-export class AllocationPermissionGroup extends PermissionGroupPage {
+export class TransfersPermissionGroup extends PermissionGroupPage {
 
     async selectModule() {
         await this.page.waitForTimeout(1000);
@@ -10,16 +10,16 @@ export class AllocationPermissionGroup extends PermissionGroupPage {
                 name: /Module/i
             })
             .click();
-    const allocationOption = this.page.getByRole('option', {
-        name: 'Allocation',
+    const transfersOption = this.page.getByRole('option', {
+        name: 'Transfers',
         exact: true
     });
 
-        // await allocationOption.waitFor({
+        // await transfersOption.waitFor({
         //     state: 'visible'
         // });
 
-        await allocationOption.click();
+        await transfersOption.click();
     
         // await this.page
         //     .getByRole('option', {
@@ -29,7 +29,7 @@ export class AllocationPermissionGroup extends PermissionGroupPage {
         //     .click();
     }
 
-    async enableAllAllocationPermissions() {
+    async enableAllTransfersPermissions() {
         await this.page.locator('#mat-mdc-checkbox-1-input').check();
         await this.page.locator('#mat-mdc-checkbox-2-input').check();
         await this.page.locator('#mat-mdc-checkbox-3-input').check();
@@ -38,14 +38,14 @@ export class AllocationPermissionGroup extends PermissionGroupPage {
         await this.page.locator('#mat-mdc-checkbox-6-input').check();
     }
 
-    async createAllocationPermissionGroup(
+    async createTransfersPermissionGroup(
         groupName: string
     ) {
         await this.clickAddNew();
         await this.enterPermissionGroupName(groupName);
         await this.selectCompanyApplicationUser();
         await this.selectModule(); // <-- use module method
-        await this.enableAllAllocationPermissions();
+        await this.enableAllTransfersPermissions();
         await this.submitPermissionGroup();
     }
 }
