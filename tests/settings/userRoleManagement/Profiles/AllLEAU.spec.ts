@@ -4,7 +4,7 @@ import dotenv from 'dotenv';
 dotenv.config();
 
 import { SettingsMenuPage } from '../../../../pages/SettingsMenuPage';
-import { ProfilesPage } from '../../../../pages/UserRoleManagement/Profiles/LEAU/ProfilesPage';
+import { ProfilesPage } from '../../../../pages/UserRoleManagement/Profiles/LEAU/AllLEAU';
 
 test.setTimeout(120000);
 
