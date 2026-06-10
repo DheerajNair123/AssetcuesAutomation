@@ -31,57 +31,39 @@ export class ProfilesPage {
             'Masters',
             'Masters'
         )   ;
-
-        // Uncomment one by one after Masters works
-
-        /*
         await this.enablePermissionGroup(
             'Assets',
             'Assets - LE Application User'
         );
-
         await this.enablePermissionGroup(
             'Tagging',
             'Tagging - LE Application User'
         );
-
         await this.enablePermissionGroup(
             'Audit',
             'Audit LE Application User'
         );
-
         await this.enablePermissionGroup(
             'Allocations',
             'Allocation'
         );
-
         await this.enablePermissionGroup(
             'Transfers',
             'Transfer'
         );
-        */
-
-        // await this.page
-        //     .locator('#mat-mdc-checkbox-7-input')
-        //     .check();
-
-        // await this.selectDropdownOption(
-        //     '#mat-select-value-39',
-        //     'Retirement'
-        // );
-
-        // await this.page
-        //     .locator('#mat-mdc-checkbox-8-input')
-        //     .check();
-
-        // await this.selectDropdownOption(
-        //     '#mat-select-value-41',
-        //     'Gatepass-Check Out'
-        // );
-
-        // await this.page
-        //     .locator('#mat-mdc-checkbox-9-input')
-        //     .check();
+        await this.enablePermissionGroup(
+            'Retirements',
+            'Retirement'
+        );
+        await this.enablePermissionGroup(
+            'Gatepass',
+            'Gatepass-Check Out'
+        );
+        await this.enablePermissionGroup(
+            'Dashboard and Analytics',
+            'Reports - LE Application User'
+        );
+        
 
         await this.selectApprovalLevelsIfPresent();
     }
@@ -96,37 +78,30 @@ export class ProfilesPage {
     moduleName: string,
     optionName: string
 ) {
-    const row = this.page.getByRole('row', {
-    name: new RegExp(`^${moduleName}\\s+Permission Group`, 'i'),
-});
+    let row = this.page
+        .getByRole('row')
+        .filter({ hasText: moduleName });
 
-await row.getByRole('checkbox').check();
+    await row.getByRole('checkbox').check();
 
-await this.page.waitForTimeout(1000);
-// console.log(
-//     'Before:',
-//     await row.locator('mat-select').getAttribute('aria-expanded')
-// );
+    await this.page.waitForTimeout(1000);
 
-// await row.locator('mat-select').click({ force: true });
+    row = this.page
+        .getByRole('row')
+        .filter({ hasText: moduleName });
 
-// console.log(
-//     'After:',
-//     await row.locator('mat-select').getAttribute('aria-expanded')
-// );
-// Re-find row after rerender
-const refreshedRow = this.page
-    .getByRole('row')
-    .filter({ hasText: 'Masters' });
+    await row
+        .locator('mat-select')
+        .click({ force: true });
 
-await refreshedRow.locator('mat-select').click({ force: true });
-await this.page.waitForTimeout(1000);
-await this.page
-    .getByRole('option', {
-        name: optionName,
-        exact: true,
-    })
-    .click();
+    await this.page.waitForTimeout(1000);
+
+    await this.page
+        .getByRole('option', {
+            name: optionName,
+            exact: true,
+        })
+        .click();
 }
     private async selectDropdownOption(
         dropdownSelector: string,
