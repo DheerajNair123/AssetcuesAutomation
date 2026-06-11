@@ -3,12 +3,12 @@ import dotenv from 'dotenv';
 
 dotenv.config();
 
-import { SettingsMenuPage } from '../../../../pages/SettingsMenuPage';
-import { ProfilesPage } from '../../../../pages/UserRoleManagement/Profiles/LEAU/ProfilePage';
+import { SettingsMenuPage } from '../../../../../pages/SettingsMenuPage';
+import { ProfilesPage } from '../../../../../pages/UserRoleManagement/Profiles/LEAU/ProfilePage';
 
 test.setTimeout(120000);
 
-test('Create Approval Level 4 Profile', async ({
+test('Create Approval Level 2 Profile', async ({
     page,
 }) => {
     const settingsMenu =
@@ -31,14 +31,14 @@ test('Create Approval Level 4 Profile', async ({
 
     const created =
         await profilesPage.createProfile(
-            'Approval_profile_4',
-            'Approval Level 4'
+            'Approval_profile_2',
+            'Approval Level 2'
         );
 
     if (!created) {
         test.skip(
             true,
-            'Approval Level 4 not available'
+            'Approval Level 2 not available'
         );
     }
 
