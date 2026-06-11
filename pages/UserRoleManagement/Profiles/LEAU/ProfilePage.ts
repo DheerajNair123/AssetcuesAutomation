@@ -76,9 +76,12 @@ export class ProfilesPage {
         );
 
         if (approvalLevel) {
+            const selected =
             await this.selectApprovalLevel(
                 approvalLevel
             );
+
+            return selected;
         }
         return true;
     }
