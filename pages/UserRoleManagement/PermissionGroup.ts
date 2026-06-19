@@ -89,5 +89,6 @@ export class PermissionGroupPage {
         await this.page
             .getByRole('button', { name: 'Submit' })
             .click();
+        await this.page.waitForTimeout(1000);   
     }
 }

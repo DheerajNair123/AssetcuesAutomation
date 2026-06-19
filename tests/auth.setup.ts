@@ -8,7 +8,7 @@ setup('authenticate', async ({ page }) => {
 const commonPage = new CommonPage(page);
 const start = Date.now();
   await page.goto(
-    'https://qasuccess.tracknmanage.com/sign-in?redirectURL=%2F',
+    'https://https://qasuccess.tracknmanage.com/sign-in?redirectURL=%2F',
     {
     waitUntil: 'domcontentloaded',
     timeout: 60000

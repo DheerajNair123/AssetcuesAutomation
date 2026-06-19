@@ -49,7 +49,7 @@ export class ProfilesPage {
         );
         await this.enablePermissionGroup(
             'Retirements',
-            'Retirement - Group Application User'
+            'Retirmeent - Group Application User'
         );
         await this.enablePermissionGroup(
             'Dashboard and Analytics',
