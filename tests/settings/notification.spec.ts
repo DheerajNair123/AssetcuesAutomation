@@ -25,6 +25,7 @@ test.describe('Notification Settings', () => {
         // await notificationPage.enableForgotPasswordNotification();
         // await notificationPage.enableTagOrderCancelledNotification();
         // Enable all notifications
-        await notificationPage.enableAllNotifications();
+        // await notificationPage.enableAllNotifications();
+        await notificationPage.enableAllNotificationsScheduled();
     });
 });

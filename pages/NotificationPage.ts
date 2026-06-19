@@ -54,6 +54,27 @@ console.log(
             );
         }
     }
+}
+    async enableAllNotificationsScheduled() {
+    await this.page.getByText('Scheduled Based').click();
+
+    await this.page.waitForTimeout(2000);
+
+    while (true) {
+        const enabledSwitches = this.page.locator(
+            '[role="switch"][aria-checked="true"]'
+        );
+
+        const count = await enabledSwitches.count();
+
+        if (count === 0) {
+            break;
+        }
+
+        await enabledSwitches.first().click();
+
+        await this.page.waitForTimeout(1000);
+    }
+}
     }
 
-}
