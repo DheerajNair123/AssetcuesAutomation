@@ -31,8 +31,8 @@ export class AllocationPermissionGroup extends PermissionGroupPage {
 
     async enableAllAllocationPermissions() {
         await this.page.locator('#mat-mdc-checkbox-1-input').check();
-        await this.page.locator('#mat-mdc-checkbox-2-input').check();
-        await this.page.locator('#mat-mdc-checkbox-3-input').check();
+        // await this.page.locator('#mat-mdc-checkbox-2-input').check();
+        // await this.page.locator('#mat-mdc-checkbox-3-input').check();
     }
 
     async createAllocationPermissionGroup(

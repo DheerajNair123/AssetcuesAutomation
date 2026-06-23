@@ -34,8 +34,8 @@ export class TransfersPermissionGroup extends PermissionGroupPage {
         await this.page.locator('#mat-mdc-checkbox-2-input').check();
         await this.page.locator('#mat-mdc-checkbox-3-input').check();
         await this.page.locator('#mat-mdc-checkbox-4-input').check();
-        await this.page.locator('#mat-mdc-checkbox-5-input').check();
-        await this.page.locator('#mat-mdc-checkbox-6-input').check();
+        // await this.page.locator('#mat-mdc-checkbox-5-input').check();
+        // await this.page.locator('#mat-mdc-checkbox-6-input').check();
     }
 
     async createTransfersPermissionGroup(

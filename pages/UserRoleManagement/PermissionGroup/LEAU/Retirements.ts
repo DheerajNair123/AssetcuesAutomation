@@ -31,7 +31,7 @@ export class RetirementsPermissionGroup extends PermissionGroupPage {
 
     async enableAllRetirementsPermissions() {
         await this.page.locator('#mat-mdc-checkbox-1-input').check();
-        await this.page.locator('#mat-mdc-checkbox-2-input').check();
+        // await this.page.locator('#mat-mdc-checkbox-2-input').check();
     }
 
     async createRetirementsPermissionGroup(
