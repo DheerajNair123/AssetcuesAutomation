@@ -1,0 +1,26 @@
+import { test } from '@playwright/test';
+import dotenv from 'dotenv';
+
+dotenv.config();
+import { SettingsMenuPage } from '../../../../pages/SettingsMenuPage';
+
+import {AssignProfile} from '../../../../pages/UserRoleManagement/AssignProfile/CompanySuperAdmin/CompanySuperAdmin';
+// test.setTimeout(120000);
+
+test('Assign LE Super Admin Profile', async ({ page }) => {
+    const settingsMenu = new SettingsMenuPage(page);
+    
+    await page.goto(
+            process.env.BASE_URL!
+        );
+    await settingsMenu.openMenu(
+            'User Role Management'
+        );
+
+    
+    const assignProfile = new AssignProfile(page);
+
+    // await settingsMenu.openUsers();
+
+    await assignProfile.assignLESuperAdminProfile();
+});
