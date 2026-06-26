@@ -2,9 +2,9 @@ import { test } from '@playwright/test';
 import dotenv from 'dotenv';
 
 dotenv.config();
-import { SettingsMenuPage } from '../../../../../pages/SettingsMenuPage';
-import { FieldSettingsPage } from '../../../../../pages/Fields/FieldDrawerAssets';
-import {  RetirementsPermissionGroup } from '../../../../../pages/UserRoleManagement/PermissionGroup/LEAU/Retirements';
+import { SettingsMenuPage } from '../../../../../pages/settings/SettingsMenuPage';
+import { FieldSettingsPage } from '../../../../../pages/settings/Fields/FieldDrawerAssets';
+import {  RetirementsPermissionGroup } from '../../../../../pages/settings/UserRoleManagement/PermissionGroup/LEAU/Retirements';
 test.setTimeout(120000);
 
 test('Create Retirements Permission Group', async ({ page }) => {

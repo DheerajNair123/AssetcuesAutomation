@@ -2,9 +2,9 @@ import { test } from '@playwright/test';
 import dotenv from 'dotenv';
 
 dotenv.config();
-import { SettingsMenuPage } from '../../../../../pages/SettingsMenuPage';
-import { FieldSettingsPage } from '../../../../../pages/Fields/FieldDrawerAssets';
-import {  AuditPermissionGroup } from '../../../../../pages/UserRoleManagement/PermissionGroup/LEAU/Audit';
+import { SettingsMenuPage } from '../../../../../pages/settings/SettingsMenuPage';
+import { FieldSettingsPage } from '../../../../../pages/settings/Fields/FieldDrawerAssets';
+import {  AuditPermissionGroup } from '../../../../../pages/settings/UserRoleManagement/PermissionGroup/LEAU/Audit';
 test.setTimeout(120000);
 
 test('Create Audit Permission Group', async ({ page }) => {

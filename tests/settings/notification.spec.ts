@@ -4,8 +4,8 @@ import dotenv from 'dotenv';
 dotenv.config();
 test.setTimeout(120000);
 import { LoginPage } from '../../pages/LoginPage';
-import { NotificationPage } from '../../pages/NotificationPage';
-import { SettingsMenuPage } from '../../pages/SettingsMenuPage';
+import { NotificationPage } from '../../pages/settings/NotificationPage';
+import { SettingsMenuPage } from '../../pages//settings/SettingsMenuPage';
 
 test.describe('Notification Settings', () => {
     test('Enable Notification', async ({ page }) => {

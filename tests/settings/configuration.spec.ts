@@ -1,6 +1,6 @@
 import { test } from '@playwright/test';
-import { SettingsMenuPage } from '../../pages/SettingsMenuPage';
-import { ConfigurationPage } from '../../pages/ConfigurationPage';
+import { SettingsMenuPage } from '../../pages/settings/SettingsMenuPage';
+import { ConfigurationPage } from '../../pages/settings/ConfigurationPage';
 import { loginAndSelectProfile } from '../../utils/loginHelper';
 import dotenv from 'dotenv';
 

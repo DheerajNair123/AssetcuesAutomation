@@ -2,8 +2,8 @@ import { test } from '@playwright/test';
 import dotenv from 'dotenv';
 
 dotenv.config();
-import { SettingsMenuPage } from '../../../../pages/SettingsMenuPage';
-import { FieldSettingsPage } from '../../../../pages/Fields/FieldsDrawerTagging';
+import { SettingsMenuPage } from '../../../../pages/settings/SettingsMenuPage';
+import { FieldSettingsPage } from '../../../../pages/settings/Fields/FieldsDrawerTagging';
 
 test.setTimeout(120000);
 

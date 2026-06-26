@@ -2,8 +2,8 @@ import { test } from '@playwright/test';
 import dotenv from 'dotenv';
 
 dotenv.config();
-import { TransfersPermissionGroup } from '../../../../../pages/UserRoleManagement/PermissionGroup/LEAU/Transfers';
-import { SettingsMenuPage } from '../../../../../pages/SettingsMenuPage';
+import { TransfersPermissionGroup } from '../../../../../pages/settings/UserRoleManagement/PermissionGroup/LEAU/Transfers';
+import { SettingsMenuPage } from '../../../../../pages/settings/SettingsMenuPage';
 // test.setTimeout(120000);
 
 test('Create Transfers Permission Group', async ({ page }) => {

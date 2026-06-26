@@ -2,9 +2,9 @@ import { test } from '@playwright/test';
 import dotenv from 'dotenv';
 
 dotenv.config();
-import { SettingsMenuPage } from '../../../../../pages/SettingsMenuPage';
-import { FieldSettingsPage } from '../../../../../pages/Fields/FieldDrawerAssets';
-import {  SettingsPermissionGroup } from '../../../../../pages/UserRoleManagement/PermissionGroup/GA/Settings';
+import { SettingsMenuPage } from '../../../../../pages/settings/SettingsMenuPage';
+import { FieldSettingsPage } from '../../../../../pages/settings/Fields/FieldDrawerAssets';
+import {  SettingsPermissionGroup } from '../../../../../pages/settings/UserRoleManagement/PermissionGroup/GA/Settings';
 
 test.setTimeout(120000);
 

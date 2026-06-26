@@ -2,9 +2,9 @@ import { test } from '@playwright/test';
 import dotenv from 'dotenv';
 
 dotenv.config();
-import { AssetsPermissionGroup } from '../../../../../pages/UserRoleManagement/PermissionGroup/GAU/Assets';
-import { SettingsMenuPage } from '../../../../../pages/SettingsMenuPage';
-import { FieldSettingsPage } from '../../../../../pages/Fields/FieldDrawerAssets';
+import { AssetsPermissionGroup } from '../../../../../pages/settings/UserRoleManagement/PermissionGroup/GAU/Assets';
+import { SettingsMenuPage } from '../../../../../pages/settings/SettingsMenuPage';
+import { FieldSettingsPage } from '../../../../../pages/settings/Fields/FieldDrawerAssets';
 test.setTimeout(120000);
 
 test('Create Assets Permission Group', async ({ page }) => {

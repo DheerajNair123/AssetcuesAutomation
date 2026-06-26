@@ -3,8 +3,8 @@ import dotenv from 'dotenv';
 
 dotenv.config();
 
-import { SettingsMenuPage } from '../../../../../pages/SettingsMenuPage';
-import { ProfilesPage } from '../../../../../pages/UserRoleManagement/Profiles/LEAU/ProfilePage';
+import { SettingsMenuPage } from '../../../../../pages/settings/SettingsMenuPage';
+import { ProfilesPage } from '../../../../../pages/settings/UserRoleManagement/Profiles/LEAU/ProfilePage';
 
 test.setTimeout(120000);
 

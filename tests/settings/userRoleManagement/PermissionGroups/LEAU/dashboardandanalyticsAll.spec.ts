@@ -2,9 +2,9 @@ import { test } from '@playwright/test';
 import dotenv from 'dotenv';
 
 dotenv.config();
-import { SettingsMenuPage } from '../../../../../pages/SettingsMenuPage';
-import { FieldSettingsPage } from '../../../../../pages/Fields/FieldDrawerAssets';
-import {  DashboardAndAnalyticsPermissionGroup } from '../../../../../pages/UserRoleManagement/PermissionGroup/LEAU/DashboardandAnalytics';
+import { SettingsMenuPage } from '../../../../../pages/settings/SettingsMenuPage';
+import { FieldSettingsPage } from '../../../../../pages/settings/Fields/FieldDrawerAssets';
+import {  DashboardAndAnalyticsPermissionGroup } from '../../../../../pages/settings/UserRoleManagement/PermissionGroup/LEAU/DashboardandAnalytics';
 test.setTimeout(120000);
 
 test('Create Dashboard and Analytics Permission Group', async ({ page }) => {

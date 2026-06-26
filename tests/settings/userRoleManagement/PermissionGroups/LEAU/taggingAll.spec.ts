@@ -2,9 +2,9 @@ import { test } from '@playwright/test';
 import dotenv from 'dotenv';
 
 dotenv.config();
-import { SettingsMenuPage } from '../../../../../pages/SettingsMenuPage';
-import { FieldSettingsPage } from '../../../../../pages/Fields/FieldDrawerAssets';
-import { TaggingPermissionGroup } from '../../../../../pages/UserRoleManagement/PermissionGroup/LEAU/Tagging';
+import { SettingsMenuPage } from '../../../../../pages/settings/SettingsMenuPage';
+import { FieldSettingsPage } from '../../../../../pages/settings/Fields/FieldDrawerAssets';
+import { TaggingPermissionGroup } from '../../../../../pages/settings/UserRoleManagement/PermissionGroup/LEAU/Tagging';
 test.setTimeout(120000);
 
 test('Create Tagging Permission Group', async ({ page }) => {

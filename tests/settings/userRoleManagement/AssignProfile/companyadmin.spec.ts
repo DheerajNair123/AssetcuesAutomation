@@ -2,9 +2,9 @@ import { test } from '@playwright/test';
 import dotenv from 'dotenv';
 
 dotenv.config();
-import { SettingsMenuPage } from '../../../../pages/SettingsMenuPage';
+import { SettingsMenuPage } from '../../../../pages/settings/SettingsMenuPage';
 
-import {AssignProfile} from '../../../../pages/UserRoleManagement/AssignProfile/CompanyAdmin/ComapnyAdmin';
+import {AssignProfile} from '../../../../pages/settings/UserRoleManagement/AssignProfile/CompanyAdmin/ComapnyAdmin';
 // test.setTimeout(120000);
 
 test('Assign LE Admin Profile', async ({ page }) => {

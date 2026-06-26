@@ -2,9 +2,9 @@ import { test } from '@playwright/test';
 import dotenv from 'dotenv';
 
 dotenv.config();
-import { SettingsMenuPage } from '../../../../../pages/SettingsMenuPage';
-import { FieldSettingsPage } from '../../../../../pages/Fields/FieldDrawerAssets';
-import {  MastersPermissionGroup } from '../../../../../pages/UserRoleManagement/PermissionGroup/LEAU/Masters';
+import { SettingsMenuPage } from '../../../../../pages/settings/SettingsMenuPage';
+import { FieldSettingsPage } from '../../../../../pages/settings/Fields/FieldDrawerAssets';
+import {  MastersPermissionGroup } from '../../../../../pages/settings/UserRoleManagement/PermissionGroup/LEAU/Masters';
 test.setTimeout(120000);
 
 test('Create Masters Permission Group', async ({ page }) => {

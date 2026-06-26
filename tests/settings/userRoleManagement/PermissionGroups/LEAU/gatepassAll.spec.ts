@@ -2,9 +2,9 @@ import { test } from '@playwright/test';
 import dotenv from 'dotenv';
 
 dotenv.config();
-import { SettingsMenuPage } from '../../../../../pages/SettingsMenuPage';
-import { FieldSettingsPage } from '../../../../../pages/Fields/FieldDrawerAssets';
-import { GatepassPermissionGroup } from '../../../../../pages/UserRoleManagement/PermissionGroup/LEAU/Gatepass';
+import { SettingsMenuPage } from '../../../../../pages/settings/SettingsMenuPage';
+import { FieldSettingsPage } from '../../../../../pages/settings/Fields/FieldDrawerAssets';
+import { GatepassPermissionGroup } from '../../../../../pages/settings/UserRoleManagement/PermissionGroup/LEAU/Gatepass';
 test.setTimeout(120000);
 
 test('Create Allocation Permission Group', async ({ page }) => {
