@@ -48,7 +48,8 @@ const start = Date.now();
 // }
 
 await page
-  .getByText('Group Super Admin Profile')
+  // .getByText('Group Super Admin Profile')
+  .getByText('LE Application User Profile').nth(1)
   .click();
 
 await page
