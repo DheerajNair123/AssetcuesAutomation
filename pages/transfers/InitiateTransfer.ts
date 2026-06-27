@@ -1,8 +1,39 @@
-import { expect, Page } from '@playwright/test';
+import { Page } from '@playwright/test';
 
+export type InterStateTransferData = {
+    currentSite: string;
+    reason: string;
+    destinationSite: string;
+    destinationCostCenter: string;
+    transferNumber: string;
+};
+
+export type IntraStateTransferData = {
+    currentSite: string;
+    reason: string;
+    destinationSite: string;
+    destinationCostCenter?: string;
+    transferNumber: string;
+};
+
+export type SubLocationTransferData = {
+    sourceSite: string;
+    sourceSubLocation: string;
+    reason: string;
+    destinationSubLocation: string;
+    transferNumber: string;
+};
 export class InitiateTransferPage {
-    constructor(private page: Page) {}
 
+    constructor(private page: Page) {}
+    private async selectTransferType(type: string) {
+    await this.page.waitForTimeout(1000);
+    await this.page.locator('#mat-select-value-1').click();
+
+    await this.page
+        .getByRole('option', { name: type })
+        .click();
+}
     async openInitiateTransfer() {
         await this.page
             .locator('div')
@@ -15,58 +46,134 @@ export class InitiateTransferPage {
             .click();
     }
 
-    async createInterStateTransfer() {
-        await this.page.waitForTimeout(5000);
-        // Transfer Type
-        await this.page.locator('#mat-select-value-1').click();
-        await this.page
-            .getByRole('option', { name: 'Inter-State Transfer' })
-            // .getByRole('option', { name: 'Intra-State Transfer' })
-            // .getByRole('option', { name: 'Sub Location Transfer' })
-            .click();
+    // =========================
+    // Inter-State Transfer
+    // =========================
 
-        // Current Site
-        await this.page.locator('#mat-select-value-3').click();
-        await this.page
-            .getByRole('option', { name: 'DE_02 | Dwarka' })
-            .click();
+    async createInterStateTransfer(data: InterStateTransferData) {
+    await this.page.waitForTimeout(1000);
+    await this.selectTransferType('Inter-State Transfer');
 
-        // Reason
-        await this.page
-            .getByRole('textbox', {
-                name: 'Describe the reason or',
-            })
-            .fill('This is a test for Inter automation');
+    await this.page.locator('#mat-select-value-3').click();
+    await this.page.getByRole('option', {
+        name: data.currentSite,
+    }).click();
 
-        await this.page
-            .getByRole('button', {
-                name: 'Next: Additional Information',
-            })
-            .click();
+    await this.page.getByRole('textbox', {
+        name: 'Describe the reason or',
+    }).fill(data.reason);
 
-        // Destination Site
-        await this.page.locator('#mat-select-value-5').click();
-        await this.page
-            .getByRole('option', {
-                name: 'WE_01 | Kolkata',
-            })
-            .click();
+    await this.page.getByRole('button', {
+        name: 'Next: Additional Information',
+    }).click();
 
-        // Destination Cost Center
+    await this.page.locator('#mat-select-value-5').click();
+    await this.page.getByRole('option', {
+        name: data.destinationSite,
+    }).click();
+
+    await this.page.locator('#mat-select-value-7').click();
+    await this.page.getByRole('option', {
+        name: data.destinationCostCenter,
+    }).click();
+
+    await this.submitTransfer(data.transferNumber);
+}
+
+    // =========================
+    // Intra-State Transfer
+    // =========================
+
+    async createIntraStateTransfer(data: IntraStateTransferData) {
+    await this.page.waitForTimeout(1000);
+    await this.selectTransferType('Intra-State Transfer');
+
+    await this.page.locator('#mat-select-value-3').click();
+    await this.page.getByRole('option', {
+        name: data.currentSite,
+    }).click();
+
+    await this.page.getByRole('textbox', {
+        name: 'Describe the reason or',
+    }).fill(data.reason);
+
+    await this.page.getByRole('button', {
+        name: 'Next: Additional Information',
+    }).click();
+
+    await this.page.locator('#mat-select-value-5').click();
+    await this.page.getByRole('option', {
+        name: data.destinationSite,
+    }).click();
+
+    if (data.destinationCostCenter) {
         await this.page.locator('#mat-select-value-7').click();
-        await this.page
-            .getByRole('option', {
-                name: 'P1_CC_N001 | P1_NI_Research',
-            })
-            .click();
 
-        await this.page
-            .getByRole('button', {
-                name: 'Next: Select Assets',
-            })
-            .click();
+        await this.page.getByRole('option', {
+            name: data.destinationCostCenter,
+        }).click();
+    }
 
-        // Asset Selection
+    await this.submitTransfer(data.transferNumber);
+}
+    // =========================
+    // Sub Location Transfer
+    // =========================
+
+   async createSubLocationTransfer(data: SubLocationTransferData) {
+    await this.page.waitForTimeout(1000); // Wait for 1 seconds to ensure the page is fully loaded
+    await this.selectTransferType('Sub Location Transfer');
+
+    await this.page.locator('#mat-select-value-5').click();
+    await this.page.getByRole('option', {
+        name: data.sourceSite,
+    }).click();
+
+    await this.page.locator('#mat-select-value-3').click();
+    await this.page.getByRole('option', {
+        name: data.sourceSubLocation,
+    }).click();
+
+    await this.page.getByRole('textbox', {
+        name: 'Describe the reason or',
+    }).fill(data.reason);
+
+    await this.page.getByRole('button', {
+        name: 'Next: Additional Information',
+    }).click();
+
+    await this.page.locator('#mat-select-value-7').click();
+    await this.page.getByRole('option', {
+        name: data.destinationSubLocation,
+    }).click();
+
+    await this.submitTransfer(data.transferNumber);
+}
+
+    // =========================
+    // Common Steps
+    // =========================
+
+    private async submitTransfer(transferNumber: string) {
+    await this.page.getByRole('textbox', {
+        name: 'Enter Transfer Num CUST',
+    }).fill(transferNumber);
+
+    await this.page.getByRole('button', {
+        name: 'Next: Select Assets',
+    }).click();
+
+    await this.searchAndSelectAssets();
+
+    await this.page.getByRole('button', {
+        name: 'Next: Review & Submit',
+    }).click();
+
+    await this.page.getByRole('button', {
+        name: 'Submit Transfer Request',
+    }).click();
+}
+    private async searchAndSelectAssets() {
         await this.page
             .getByRole('button', {
                 name: 'Advance Search',
@@ -89,7 +196,6 @@ export class InitiateTransferPage {
             })
             .click();
 
-        // Select first 3 assets
         await this.page.locator('#mat-mdc-checkbox-2-input').check();
         await this.page.locator('#mat-mdc-checkbox-3-input').check();
         await this.page.locator('#mat-mdc-checkbox-4-input').check();
@@ -99,20 +205,5 @@ export class InitiateTransferPage {
                 name: 'Add to List (3)',
             })
             .click();
-
-        await this.page
-            .getByRole('button', {
-                name: 'Next: Review & Submit',
-            })
-            .click();
-
-        await this.page
-            .getByRole('button', {
-                name: 'Submit Transfer Request',
-            })
-            .click();
-
-        // Optional Success Validation
-        // await expect(this.page.getByText(/Transfer created/i)).toBeVisible();
     }
 }
