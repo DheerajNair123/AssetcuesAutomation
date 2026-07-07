@@ -33,6 +33,7 @@ export class MastersPermissionGroup extends PermissionGroupPage {
         await this.page.locator('#mat-mdc-checkbox-1-input').check();
         await this.page.locator('#mat-mdc-checkbox-2-input').check();
         await this.page.locator('#mat-mdc-checkbox-3-input').check();
+        await this.page.locator('#mat-mdc-checkbox-4-input').check();
     }
 
     async createMastersPermissionGroup(
