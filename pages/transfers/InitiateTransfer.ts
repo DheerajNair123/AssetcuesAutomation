@@ -1,11 +1,20 @@
 import { Page } from '@playwright/test';
 
+// export type InterStateTransferData = {
+//     currentSite: string;
+//     reason: string;
+//     destinationSite: string;
+//     destinationCostCenter: string;
+//     transferNumber: string;
+// };
+
 export type InterStateTransferData = {
     currentSite: string;
     reason: string;
     destinationSite: string;
     destinationCostCenter: string;
     transferNumber: string;
+    assetNumbers: string[];
 };
 
 export type IntraStateTransferData = {
@@ -77,7 +86,7 @@ export class InitiateTransferPage {
         name: data.destinationCostCenter,
     }).click();
 
-    await this.submitTransfer(data.transferNumber);
+    await this.submitTransfer(data.transferNumber, data.assetNumbers);
 }
 
     // =========================
@@ -154,16 +163,19 @@ export class InitiateTransferPage {
     // Common Steps
     // =========================
 
-    private async submitTransfer(transferNumber: string) {
+    private async submitTransfer(transferNumber: string, assetNumbers: string[] = []) {
     await this.page.getByRole('textbox', {
         name: 'Enter Transfer Num CUST',
     }).fill(transferNumber);
+    await this.page.getByRole('textbox', {
+        name: 'Enter TEST DK',
+    }).fill('1');
 
     await this.page.getByRole('button', {
         name: 'Next: Select Assets',
     }).click();
 
-    await this.searchAndSelectAssets();
+    await this.searchAndSelectAssets(assetNumbers);
 
     await this.page.getByRole('button', {
         name: 'Next: Review & Submit',
@@ -173,37 +185,64 @@ export class InitiateTransferPage {
         name: 'Submit Transfer Request',
     }).click();
 }
-    private async searchAndSelectAssets() {
-        await this.page
-            .getByRole('button', {
-                name: 'Advance Search',
-            })
-            .click();
+    private async searchAsset(assetNumber: string) {
 
-        await this.page
-            .getByRole('combobox')
-            .first()
-            .selectOption('AssetNumber');
+    await this.page.getByRole('button', {
+        name: 'Advance Search'
+    }).click();
 
-        await this.page
-            .getByRole('combobox')
-            .nth(1)
-            .selectOption('isNonEmpty');
+    await this.page.getByRole('combobox').nth(0)
+        .selectOption('AssetNumber');
 
-        await this.page
-            .getByRole('button', {
-                name: 'Search Assets',
-            })
-            .click();
+    await this.page.getByRole('combobox').nth(1)
+        .selectOption('Equals');
 
-        await this.page.locator('#mat-mdc-checkbox-2-input').check();
-        await this.page.locator('#mat-mdc-checkbox-3-input').check();
-        await this.page.locator('#mat-mdc-checkbox-4-input').check();
+    await this.page
+        .getByRole('textbox')
+        .last()
+        .fill(assetNumber);
 
-        await this.page
-            .getByRole('button', {
-                name: 'Add to List (3)',
-            })
-            .click();
+    await this.page.getByRole('button', {
+        name: 'Search Assets'
+    }).click();
+}
+private async selectReturnedAsset() {
+    await this.page.waitForTimeout(1000); // Wait for 1 second to ensure the search results are loaded
+//     await this.page
+//         .locator('tbody input[type="checkbox"]')
+//         .first()
+//         .check();
+await this.page.getByLabel('', { exact: true }).check();
+// await this.page.getByRole('checkbox', { name: 'Select all visible assets' }).check();
+
+}
+private async addSelectedAsset() {
+
+    await this.page
+        .getByRole('button', {
+            name: /Add to List/
+        })
+        .click();
+}
+private async clearSearch() {
+
+    await this.page
+        .getByRole('button', {
+            name: 'Clear Filters'
+        })
+        .click();
+}
+    private async searchAndSelectAssets(assetNumbers: string[]) {
+
+    for (const asset of assetNumbers) {
+
+        await this.searchAsset(asset);
+
+        await this.selectReturnedAsset();
+
+        await this.addSelectedAsset();
+
+        await this.clearSearch();
     }
+}
 }

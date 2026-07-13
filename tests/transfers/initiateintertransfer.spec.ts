@@ -14,11 +14,21 @@ test('Inter-State Transfer', async ({ page }) => {
     await page.goto(process.env.BASE_URL!);
     await transfer.openInitiateTransfer();
 
-    await transfer.createInterStateTransfer({
+//     await transfer.createInterStateTransfer({
+//     currentSite: 'DE_02 | Dwarka',
+//     reason: 'Inter State Automation',
+//     destinationSite: 'WE_01 | Kolkata',
+//     destinationCostCenter: 'P1_CC_N001 | P1_NI_Research',
+//     transferNumber: '10001',
+// });
+await transfer.createInterStateTransfer({
     currentSite: 'DE_02 | Dwarka',
-    reason: 'Inter State Automation',
+    reason: 'Automation',
     destinationSite: 'WE_01 | Kolkata',
     destinationCostCenter: 'P1_CC_N001 | P1_NI_Research',
-    transferNumber: '10001',
+    transferNumber: '10002',
+    assetNumbers: [
+        'FAR5808/0', 'FAR5810/0', 'FAR5815/0'
+    ]
 });
 });
