@@ -54,7 +54,7 @@ export class ViewTransferPage {
     // }
 async getLatestTransferByUser(user: string): Promise<string> {
     await this.page.locator('tbody tr').first().waitFor();
-
+    await this.page.waitForTimeout(5000);
     const rows = this.page.locator('tbody tr');
 
     let latestTransferId = '';
@@ -63,7 +63,7 @@ async getLatestTransferByUser(user: string): Promise<string> {
     for (let i = 0; i < await rows.count(); i++) {
         const row = rows.nth(i);
 
-        const cells = row.locator('td');
+        const cells  = row.locator('td');
 
         // Skip spacer/empty rows
         if (await cells.count() < 8) {

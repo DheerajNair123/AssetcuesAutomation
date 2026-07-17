@@ -25,34 +25,34 @@ test('Inter-State Transfer End To End', async ({ page }) => {
 
     await initiateTransfer.openInitiateTransfer();
 
-    // await initiateTransfer.createInterStateTransfer({
-    //     // currentSite: 'DE_02 | Dwarka',
-    //     currentSite: 'DE_01 | New Delhi',
-    //     reason: 'Inter State Automation',
-    //     destinationSite: 'WE_01 | Kolkata',
-    //     destinationCostCenter: 'P1_CC_N001 | P1_NI_Research',
-    //     transferNumber: '10002',
-    //     assetNumbers: ['Trail 21', 'Trial 22', 'Trial 23'],
-    // });
+    await initiateTransfer.createInterStateTransfer({
+        // currentSite: 'DE_02 | Dwarka',
+        currentSite: 'DE_01 | New Delhi',
+        reason: 'Inter State Automation',
+        destinationSite: 'WE_01 | Kolkata',
+        destinationCostCenter: 'P1_CC_N001 | P1_NI_Research',
+        transferNumber: '10002',
+        assetNumbers: ['Trail 27', 'Trial 28', 'Trial 29'],
+    });
 
 //     // const viewTransfer = new ViewTransferPage(page);
 
-// await viewTransfer.open();
+await viewTransfer.open();
 
-// const transferId =
-//     await viewTransfer.getLatestTransferByUser('Dheeraj Nair');
-// console.log(transferId);
+const transferId =
+    await viewTransfer.getLatestTransferByUser('Dheeraj Nair');
+console.log(transferId);
 
-//     await physicalTransfer.initiatePhysicalTransfer(
-//         transferId,
-//         'Physical transfer remarks'
-//     );
+    await physicalTransfer.initiatePhysicalTransfer(
+        transferId,
+        'Physical transfer remarks'
+    );
     
-    // await gatePass.checkOutAssets(['FAR 21/0', 'FAR 22/0', 'FAR 23/0']);
+    await gatePass.checkOutAssets(['FAR 27/0', 'FAR 28/0', 'FAR 29/0']);
 
     await checkIn.checkInAssets(
         'WE_01 | Kolkata',
-        [  'FAR 22/0', 'FAR 23/0' ],
+        [  'FAR 27/0','FAR 28/0', 'FAR 29/0' ],
         'Automation Check In'
     );
 });
