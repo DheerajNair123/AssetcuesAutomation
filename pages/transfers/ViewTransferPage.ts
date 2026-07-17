@@ -59,7 +59,7 @@ async getLatestTransferByUser(user: string): Promise<string> {
 
     let latestTransferId = '';
     let latestSequence = -1;
-
+    await this.page.waitForTimeout(2000);
     for (let i = 0; i < await rows.count(); i++) {
         const row = rows.nth(i);
 

@@ -42,6 +42,7 @@ export class CheckInPage {
         // await this.page.getByText(location).nth(1).click();
 
         for (const asset of assetNumbers) {
+            await this.page.waitForTimeout(2000);
             await this.page.locator('.mat-mdc-header-cell.mdc-data-table__header-cell.cdk-header-cell.table-th-bg-grey.table-header-dynamic.cdk-column-assetnumber > span > .flex > .mat-icon > svg').click();
             await this.page.getByRole('textbox', { name: 'Search' }).fill(asset);
             await this.page.getByRole('textbox', { name: 'Search' }).press('Enter');
@@ -55,7 +56,7 @@ export class CheckInPage {
             await row.locator('input[type="checkbox"]').check();
             // await this.page.getByLabel('', { exact: true }).check();
             
-            await this.page.waitForTimeout(1000); // Wait for 1 second to ensure the action is completed
+            await this.page.waitForTimeout(2000); // Wait for 1 second to ensure the action is completed // Wait for 1 second to ensure the action is completed
             
             await this.page
             .getByRole('button', {
