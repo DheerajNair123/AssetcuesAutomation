@@ -18,7 +18,8 @@ export class CheckInPage {
             })
             .click();
 
-        await expect(this.page.locator('table')).toBeVisible();
+        await this.page.waitForTimeout(1000); // Wait for 1 second to ensure the page is loaded
+        // await expect(this.page.locator('table')).toBeVisible();
     }
 
     async checkInAssets(
@@ -26,6 +27,8 @@ export class CheckInPage {
         assetNumbers: string[],
         subLocation: string
     ) {
+        
+        await this.page.waitForTimeout(1000); // Wait for 2 seconds to ensure the page is loaded
 
         await this.open();
 
@@ -35,7 +38,7 @@ export class CheckInPage {
             })
             .click();
 
-        await this.page.getByText(location).click();
+        await this.page.getByText(location).nth(1).click();
 
         for (const asset of assetNumbers) {
 

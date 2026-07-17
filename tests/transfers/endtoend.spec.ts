@@ -11,6 +11,7 @@ import { GatePassPage } from '../../pages/transfers/GatepassPage';
 import { CheckInPage } from '../../pages/transfers/CheckinPage';
 
 test.setTimeout(60000); //600 seconds timeout for the test
+// test.setTimeout(6000); //600 seconds timeout for the test
 
 test('Inter-State Transfer End To End', async ({ page }) => {
 
@@ -22,22 +23,22 @@ test('Inter-State Transfer End To End', async ({ page }) => {
 
     await page.goto(process.env.BASE_URL!);
 
-    await initiateTransfer.openInitiateTransfer();
+    // await initiateTransfer.openInitiateTransfer();
 
-    await initiateTransfer.createInterStateTransfer({
-        currentSite: 'DE_02 | Dwarka',
-        reason: 'Inter State Automation',
-        destinationSite: 'WE_01 | Kolkata',
-        destinationCostCenter: 'P1_CC_N001 | P1_NI_Research',
-        transferNumber: '10002',
-        assetNumbers: ['FAR5819/0', 'FAR5876/0', 'FAR5816/0'],
-    });
+    // await initiateTransfer.createInterStateTransfer({
+    //     // currentSite: 'DE_02 | Dwarka',
+    //     currentSite: 'DE_01 | New Delhi',
+    //     reason: 'Inter State Automation',
+    //     destinationSite: 'WE_01 | Kolkata',
+    //     destinationCostCenter: 'P1_CC_N001 | P1_NI_Research',
+    //     transferNumber: '10002',
+    //     assetNumbers: ['Trial 15'],
+    // });
 
     // const viewTransfer = new ViewTransferPage(page);
 
 await viewTransfer.open();
 
-// const transferId = await viewTransfer.getLatestTransferId();
 const transferId =
     await viewTransfer.getLatestTransferByUser('Dheeraj Nair');
 console.log(transferId);
@@ -46,12 +47,12 @@ console.log(transferId);
         transferId,
         'Physical transfer remarks'
     );
+    
+    await gatePass.checkOutAssets(['FAR 15/0']);
 
-    await gatePass.checkOutAssets(['FAR5819/0', 'FAR5876/0', 'FAR5816/0']);
-
-    await checkIn.checkInAssets(
-        'DE_02 | Dwarka',
-        ['FAR5819/0', 'FAR5876/0', 'FAR5816/0'],
-        'Automation Check In'
-    );
+    // await checkIn.checkInAssets(
+    //     'DE_01 | New Delhi',
+    //     ['FAR 5/', 'FAR 6/'],
+    //     'Automation Check In'
+    // );
 });

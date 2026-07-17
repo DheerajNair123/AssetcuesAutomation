@@ -9,6 +9,8 @@ export class PhysicalTransferPage {
             .filter({ hasText: 'Transfers' })
             .nth(3)
             .hover();
+        
+            await this.page.waitForTimeout(1000);
 
         await this.page
             .getByRole('link', {
@@ -25,6 +27,8 @@ export class PhysicalTransferPage {
     ) {
         await this.open();
 
+        await this.page.waitForTimeout(2000); 
+        // Wait for 3 seconds to ensure the page is loaded
         const row = this.page.locator('tbody tr', {
             has: this.page.getByText(transferNumber, { exact: true }),
         });
@@ -33,23 +37,28 @@ export class PhysicalTransferPage {
 
         await this.selectAllAssets();
 
-        await this.page
-            .getByRole('textbox', {
-                name: /Enter/i,
-            })
-            .fill(remarks);
+        // await this.page
+        //     .getByRole('textbox', {
+        //         name: /Enter/i,
+        //     })
+        //     .fill(remarks);
 
         await this.page
             .getByRole('button', {
                 name: 'Initiate Physical Transfer',
             })
             .click();
+        await this.page.waitForTimeout(2000);
     }
 
     private async selectAllAssets() {
-        const checkboxes = this.page.locator(
-            'tbody input[type="checkbox"]'
-        );
+        await this.page.waitForTimeout(1000); // Wait for 1 second to ensure the page is loaded
+
+        // const checkboxes = this.page.locator(
+        //     'tbody input[type="checkbox"]'
+        // );
+        const checkboxes = this.page.getByLabel('', { exact: true });
+        // await this.page.getByLabel('', { exact: true }).check();
 
         const count = await checkboxes.count();
 

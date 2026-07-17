@@ -191,11 +191,15 @@ export class InitiateTransferPage {
         name: 'Advance Search'
     }).click();
 
+    // await this.page.getByRole('combobox').nth(0)
+    //     .selectOption('AssetNumber');
     await this.page.getByRole('combobox').nth(0)
-        .selectOption('AssetNumber');
+        .selectOption('AssetName');
 
+    // await this.page.getByRole('combobox').nth(1)
+    //     .selectOption('Equals');
     await this.page.getByRole('combobox').nth(1)
-        .selectOption('Equals');
+        .selectOption('Contains');
 
     await this.page
         .getByRole('textbox')
