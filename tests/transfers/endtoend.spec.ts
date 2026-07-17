@@ -25,34 +25,34 @@ test('Inter-State Transfer End To End', async ({ page }) => {
 
     // await initiateTransfer.openInitiateTransfer();
 
-    // await initiateTransfer.createInterStateTransfer({
-    //     // currentSite: 'DE_02 | Dwarka',
-    //     currentSite: 'DE_01 | New Delhi',
-    //     reason: 'Inter State Automation',
-    //     destinationSite: 'WE_01 | Kolkata',
-    //     destinationCostCenter: 'P1_CC_N001 | P1_NI_Research',
-    //     transferNumber: '10002',
-    //     assetNumbers: ['Trial 15'],
-    // });
+//     await initiateTransfer.createInterStateTransfer({
+//         // currentSite: 'DE_02 | Dwarka',
+//         currentSite: 'DE_01 | New Delhi',
+//         reason: 'Inter State Automation',
+//         destinationSite: 'WE_01 | Kolkata',
+//         destinationCostCenter: 'P1_CC_N001 | P1_NI_Research',
+//         transferNumber: '10002',
+//         assetNumbers: ['Trial 18', 'Trial 19', 'Trial 20'],
+//     });
 
-    // const viewTransfer = new ViewTransferPage(page);
+//     // const viewTransfer = new ViewTransferPage(page);
 
-await viewTransfer.open();
+// await viewTransfer.open();
 
-const transferId =
-    await viewTransfer.getLatestTransferByUser('Dheeraj Nair');
-console.log(transferId);
+// const transferId =
+//     await viewTransfer.getLatestTransferByUser('Dheeraj Nair');
+// console.log(transferId);
 
-    await physicalTransfer.initiatePhysicalTransfer(
-        transferId,
-        'Physical transfer remarks'
-    );
+//     await physicalTransfer.initiatePhysicalTransfer(
+//         transferId,
+//         'Physical transfer remarks'
+//     );
     
-    await gatePass.checkOutAssets(['FAR 15/0']);
+//     await gatePass.checkOutAssets(['FAR 18/0', 'FAR 19/0', 'FAR 20/0']);
 
-    // await checkIn.checkInAssets(
-    //     'DE_01 | New Delhi',
-    //     ['FAR 5/', 'FAR 6/'],
-    //     'Automation Check In'
-    // );
+    await checkIn.checkInAssets(
+        'WE_01 | Kolkata',
+        [ 'FAR 19/', 'FAR 20/'],
+        'Automation Check In'
+    );
 });
