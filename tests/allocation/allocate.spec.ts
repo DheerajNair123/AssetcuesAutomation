@@ -14,7 +14,7 @@ test('Allocate Assets', async ({ page }) => {
 
     // await login.login();
     await page.goto(process.env.BASE_URL!);
-    await allocate.allocateAssets(['FAR 17/0'],'Dheeraj');
+    await allocate.allocateAssets(['FAR 9/0', 'FAR 10/0'],'Dheeraj');
 
 
 });

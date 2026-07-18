@@ -68,8 +68,9 @@ private async searchAssetAndSelect(assetNumbers: string[]) {
          if (!found) {
             continue;
             }
+            await this.addSelectedAsset();
     }
-        await this.addSelectedAsset();
+        // await this.addSelectedAsset();
 }
 
 private async searchAsset(assetNumber: string): Promise<boolean> {
