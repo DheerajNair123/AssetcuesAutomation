@@ -10,7 +10,7 @@ export class LoginPage {
         redirectUrl: string = '/'
     ) {
         await this.page.goto(
-            `https://integration-dev6assetcues.tracknmanage.com/sign-in?redirectURL=${encodeURIComponent(
+            `https://auatsuccess.assetcues.com/sign-in?redirectURL=${encodeURIComponent(
                 redirectUrl
             )}`
         );

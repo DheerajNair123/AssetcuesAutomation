@@ -8,7 +8,7 @@ setup('authenticate', async ({ page }) => {
 const commonPage = new CommonPage(page);
 const start = Date.now();
   await page.goto(
-    'https://qasuccess.tracknmanage.com',
+    'https://auatflipkart.assetcues.com',
     {
     waitUntil: 'domcontentloaded',
     timeout: 60000
@@ -49,7 +49,7 @@ const start = Date.now();
 
 await page
   // .getByText('Group Super Admin Profile')
-  .getByText('LE Application User Profile').nth(1)
+  .getByText('LE Application User 1').nth(2)
   .click();
 
 await page

@@ -44,7 +44,7 @@ console.log(
  await this.page.locator('#mat-select-value-3').click();
 
 const auditOption = this.page.getByRole('option', {
-  name: 'Audit',
+  name: 'Transfers',
   exact: true
 });
 
