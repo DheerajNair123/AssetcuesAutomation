@@ -11,11 +11,11 @@ test('Create Retirement Request', async ({ page }) => {
     await retirement.openInitiateRetirement();
 
     await retirement.createSaleRetirement({
-        site: 'AN_01 | Visakhapatnam',
+        site: 'Inseas',
         retirementType: 'Sale',
         comment: 'This is a test for automation',
         retirementTo: 'Employee',
-        employeeName: 'EMP_001',
+        employeeName: '001',
         actualSaleValue: '10004',
     });
 });

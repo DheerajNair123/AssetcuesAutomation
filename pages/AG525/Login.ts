@@ -10,7 +10,7 @@ export class LoginPage {
         redirectUrl: string = '/'
     ) {
         await this.page.goto(
-            `https://auatsuccess.assetcues.com/sign-in?redirectURL=${encodeURIComponent(
+            `https://auatflipkart.assetcues.com/sign-in?redirectURL=${encodeURIComponent(
                 redirectUrl
             )}`
         );

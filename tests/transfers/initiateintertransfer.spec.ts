@@ -6,7 +6,7 @@ dotenv.config();
 import { LoginPage } from '../../pages/LoginPage';
 import { InitiateTransferPage } from '../../pages/transfers/InitiateTransfer';
 
-test.setTimeout(60000);
+test.setTimeout(600000);
 
 test('Inter-State Transfer', async ({ page }) => {
     const login = new LoginPage(page);
@@ -24,10 +24,10 @@ test('Inter-State Transfer', async ({ page }) => {
 //     transferNumber: '10001',
 // });
 await transfer.createInterStateTransfer({
-    currentSite: 'Overseas Office-Singapore_SGP',
+    currentSite: '2400195 | FC - Surat - MH- BTS -IN-GJ',
     reason: 'Automation',
-    destinationSite: '1234567 | Inseas',
-    destinationCostCenter: '6320 | Controllers Accounting',
+    destinationSite: '2900672 | FC - Nelamangala Grocery_IN-KA',
+    destinationCostCenter: '8602 | MY-Real Estate & Workplace - Operations - Facility',
     transferNumber: '10002',
     assetNumbers: [
         'PPEFAR2997/0'

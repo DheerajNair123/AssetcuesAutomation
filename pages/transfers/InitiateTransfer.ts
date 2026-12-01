@@ -62,7 +62,7 @@ export class InitiateTransferPage {
 
     async createInterStateTransfer(data: InterStateTransferData) {
     await this.page.waitForTimeout(1000);
-    await this.selectTransferType('Inter Location Transfer');
+    // await this.selectTransferType('Inter Location Transfer');
 
     await this.page.locator('#mat-select-value-1').click();
     await this.page.getByRole('option', {
@@ -87,10 +87,10 @@ export class InitiateTransferPage {
     //     name: data.destinationSite,
     // }).click();
 
-    await this.page.locator('#mat-select-value-7').click();
-    await this.page.getByRole('option', {
-        name: data.destinationCostCenter,
-    }).click();
+    // await this.page.locator('#mat-select-value-7').click();
+    // await this.page.getByRole('option', {
+    //     name: data.destinationCostCenter,
+    // }).click();
 
     await this.submitTransfer(data.transferNumber, data.assetNumbers);
 }
@@ -101,7 +101,7 @@ export class InitiateTransferPage {
 
     async createIntraStateTransfer(data: IntraStateTransferData) {
     await this.page.waitForTimeout(1000);
-    await this.selectTransferType('Intra-State Transfer');
+    // await this.selectTransferType('Intra-State Transfer');
 
     await this.page.locator('#mat-select-value-3').click();
     await this.page.getByRole('option', {
@@ -243,6 +243,7 @@ export class InitiateTransferPage {
     await this.page.getByRole('button', {
         name: 'Search Assets'
     }).click();
+    await this.page.waitForTimeout(5000); // Wait for 1 second to ensure the search results are loaded
 }
 private async selectReturnedAsset() {
     await this.page.waitForTimeout(2000); // Wait for 1 second to ensure the search results are loaded
@@ -250,10 +251,38 @@ private async selectReturnedAsset() {
     //     .locator('tbody input[type="checkbox"]')
     //     .nth(1)
     //     .check();
-    await this.page.locator('#mat-mdc-checkbox-3-input').check();
+    // await this.page.locator('#mat-mdc-checkbox-3-input').check();
 // await this.page.getByLabel('', { exact: true }).check();
-// await this.page.getByRole('checkbox', { name: 'Select all visible assets' }).check();
+await this.page.getByRole('checkbox', { name: 'Select all visible assets' }).check();
 
+}
+
+private async addPagination(){
+
+    await this.page.getByText('50 arrow_drop_down').waitFor({
+        state: 'visible',
+        timeout: 60000
+    });
+
+    await this.page.getByText('50 arrow_drop_down').click();
+
+    await this.page.getByText('500', {
+        exact: true
+    }).click();
+    await this.page.waitForTimeout(20000); // Wait for 1 second to ensure the pagination is applied
+//     const pageSize = this.page.getByText('50 arrow_drop_down');
+
+//     // Wait only until pagination is available
+//     await pageSize.waitFor({
+//         state: 'visible',
+//         timeout: 60000000
+//     });
+
+//     await pageSize.click();
+
+//     await this.page.getByText('500', {
+//         exact: true
+//     }).click();
 }
 private async addSelectedAsset() {
 
@@ -285,9 +314,14 @@ private async clearSearch() {
     }
     }
     private async searchAndSelectAssets1() {
-        this.searchAsset1();
-        this.selectReturnedAsset();
-        this.addSelectedAsset();
-    }
+    await this.searchAsset1();
+
+    await this.addPagination();
+for (let i = 0; i < 2; i++) {
+    await this.selectReturnedAsset();
+
+    await this.addSelectedAsset();
+}
+}
         
 }

@@ -49,7 +49,7 @@ const start = Date.now();
 
 await page
   // .getByText('Group Super Admin Profile')
-  .getByText('LE Application User 1').nth(2)
+  .getByText('All1').nth(2)
   .click();
 
 await page
